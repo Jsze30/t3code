@@ -251,6 +251,7 @@ import { isEditableFocused } from "../lib/editableFocus";
 import { hasPresentedActiveVoiceInput } from "../speech/voiceInputSession";
 import { DEFAULT_RESOLVED_KEYBINDINGS, isMacPlatform } from "@t3tools/shared/keybindings";
 import { effectiveShortcutsForCommand, shortcutLabelForCommand } from "../keybindings";
+import { isContextMenuOpen } from "../contextMenuFallback";
 import { cn } from "~/lib/utils";
 import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/workspaceTitlebar";
 import { toastManager } from "./ui/toast";
@@ -580,6 +581,20 @@ function createPromptHistoryReader(input: {
     };
   };
 }
+
+const ESCAPE_DISMISSIBLE_POPUP_SELECTOR = [
+  "alert-dialog",
+  "autocomplete",
+  "combobox",
+  "command-dialog",
+  "dialog",
+  "menu",
+  "popover",
+  "select",
+  "sheet",
+]
+  .map((slot) => `[data-slot="${slot}-popup"]`)
+  .join(",");
 
 export default function ChatView(props: ChatViewProps) {
   const gt = useGT();
@@ -3282,6 +3297,16 @@ export default function ChatView(props: ChatViewProps) {
         queuedRunsControlRef.current?.editLatest(event.repeat) === true,
       "thread.stop": ({ event }) => {
         if (!canInterruptRunningThread) return false;
+        // Shortcuts run in the capture phase, so leave Escape to whatever popup it would close.
+        if (
+          event.key === "Escape" &&
+          (event.isComposing ||
+            composerSendHeld ||
+            composerRef.current?.isCommandMenuOpen() === true ||
+            isContextMenuOpen() ||
+            document.querySelector(ESCAPE_DISMISSIBLE_POPUP_SELECTOR) !== null)
+        )
+          return false;
         if (!event.repeat) void onInterruptStable();
       },
     },
