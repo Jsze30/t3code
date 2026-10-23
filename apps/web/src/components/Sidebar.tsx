@@ -4264,6 +4264,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                           onAcknowledgeWoke={acknowledgeWoke}
                           onFileDropThreads={handleFileDrop}
                           showStatus={worker}
+                          isLead={!worker && workersByLeadKey.has(threadKey)}
                         />
                       );
                     };
