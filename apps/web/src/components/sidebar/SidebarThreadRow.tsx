@@ -952,6 +952,8 @@ type SidebarThreadRowProps = {
   onUnpin: (threadRef: ScopedThreadRef) => void;
   onAcknowledgeWoke: (threadRef: ScopedThreadRef, visitedAt: string) => void;
   onFileDropThreads?: ((threadRef: ScopedThreadRef, files: File[]) => void) | undefined;
+  /** Slim rows show the time; a lead's worker rows show Working or Done instead. */
+  showStatus?: boolean;
   /** A sample row in the layout editor: no live git, pull request or issue lookups, no hover card. */
   preview?: boolean | undefined;
 };
@@ -2054,8 +2056,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                       <AlarmClockIcon aria-hidden className="size-3" />
                       <SnoozeWakeLabel snoozedUntil={props.snoozedUntil} />
                     </span>
-                  ) : (inFolder || isWokeStatus) && topStatus ? (
-                    // Folder rows have no status line, so the status takes the time slot.
+                  ) : (inFolder || isWokeStatus || props.showStatus) && topStatus ? (
+                    // Folder and worker rows have no status line, so the status takes the time slot.
                     // Outline rows keep the room for the title and show the icon alone.
                     <span
                       className={cn(
