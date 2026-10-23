@@ -46,7 +46,6 @@ import {
   ArrowRightLeftIcon,
   BotIcon,
   CheckIcon,
-  ChevronRightIcon,
   CircleAlertIcon,
   CircleCheckIcon,
   CircleDashedIcon,
@@ -744,8 +743,6 @@ type SidebarThreadRowProps = {
   onUnpin: (threadRef: ScopedThreadRef) => void;
   onAcknowledgeWoke: (threadRef: ScopedThreadRef, visitedAt: string) => void;
   onFileDropThreads?: ((threadRef: ScopedThreadRef, files: File[]) => void) | undefined;
-  /** Set on a lead: how many workers it launched and whether they are shown under it. */
-  workers?: { readonly count: number; readonly expanded: boolean; readonly onToggle: () => void };
   /** A sample row in the layout editor: no live git, pull request or issue lookups, no hover card. */
   preview?: boolean | undefined;
 };
@@ -2233,26 +2230,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                   : "h-5 items-center",
               )}
             >
-              {props.workers ? (
-                <button
-                  type="button"
-                  aria-label={`${props.workers.expanded ? "Hide" : "Show"} ${props.workers.count} ${props.workers.count === 1 ? "worker" : "workers"}`}
-                  aria-expanded={props.workers.expanded}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    props.workers?.onToggle();
-                  }}
-                  onPointerDown={(event) => event.stopPropagation()}
-                  className="-ml-1 inline-flex h-5 shrink-0 cursor-pointer items-center gap-0.5 rounded-sm px-0.5 text-xs text-secondary-label tabular-nums hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                >
-                  <ChevronRightIcon
-                    aria-hidden
-                    className={cn("size-3.5", props.workers.expanded && "rotate-90")}
-                  />
-                  {props.workers.count}
-                </button>
-              ) : null}
               {titleLineItems}
             </div>
           )}
