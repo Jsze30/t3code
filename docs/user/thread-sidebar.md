@@ -75,6 +75,12 @@ Enable **Settings → Labs → Boring sidebar (group by project)** on web, deskt
 
 On web and desktop, set **Settings → General → Project order** to **Manual**, then drag a project heading onto another heading to move the folder and its threads. Pinned projects stay above unpinned projects.
 
+## Lead and worker threads
+
+On web and desktop, threads that an agent starts with `t3_thread_launch` or `create_threads` show under the thread that started them instead of in the main list.
+Click the workers row under a lead to show or hide them.
+A worker that is pinned, snoozed, or settled stays in that section.
+
 ## Settle, snooze, and archive
 
 | Action      | When to use          | Effect                                                                                                                                         |
