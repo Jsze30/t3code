@@ -552,7 +552,8 @@ export function sidebarCardHeightRem(input: {
     (16 +
       20 +
       (input.middleFolds ? 0 : 24) +
-      (input.bottomFolds ? 0 : input.titleLine === "bottom" ? 22 : 18) +
+      // Jason's fork: a card without a bottom line keeps 6px of room under the title.
+      (input.bottomFolds ? 6 : input.titleLine === "bottom" ? 22 : 18) +
       (input.reservesWrappedTitle ? 20 : 0)) /
     16
   );
