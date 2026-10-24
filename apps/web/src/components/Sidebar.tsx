@@ -4452,7 +4452,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               key="pinned-header"
                               marker="pinned-header"
                               label={gt({ context: "sidebar section" })`Pinned`}
-                              visible={from !== null}
+                              visible={from !== null || pinnedThreads.length > 0}
+                              persistent={pinnedThreads.length > 0}
                               isDropTarget={dragTargetSection === "pinned"}
                             />,
                           );
@@ -4463,7 +4464,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               key="pinned-divider"
                               marker="pinned-divider"
                               label={gt({ context: "sidebar section" })`Active`}
-                              visible={from !== null}
+                              visible={from !== null || pinnedThreads.length > 0}
+                              persistent={pinnedThreads.length > 0}
                               isDropTarget={dragTargetSection === "active"}
                             />,
                           );
