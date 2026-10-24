@@ -3302,6 +3302,7 @@ export const layerTerminalWsRpc = TerminalWsRpcGroup.toLayer(
       [WS_METHODS.terminalClear]: (input) => terminalManager.clear(input),
       [WS_METHODS.terminalClose]: (input) => terminalManager.close(input),
       [WS_METHODS.terminalRunCommand]: (input) => terminalManager.runCommand(input),
+      [WS_METHODS.terminalCancelCommand]: (input) => terminalManager.cancelCommand(input),
       [WS_METHODS.terminalObserve]: (input) =>
         terminalOutputStream(
           (listener, registerCleanup) =>
