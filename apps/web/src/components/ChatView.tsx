@@ -2365,6 +2365,7 @@ export default function ChatView(props: ChatViewProps) {
     runProjectScriptStable,
     runShellCommandStable,
     setTerminalOpenStable,
+    runShellCommandIntoDraftStable,
     splitPanelTerminalStable,
     splitPanelTerminalVerticalStable,
     toggleTerminalVisibilityStable,
@@ -3669,6 +3670,7 @@ export default function ChatView(props: ChatViewProps) {
     handleNewThreadInActiveProject,
     persistThreadSettingsForNextTurn,
     linkCheckoutPullRequest,
+    runShellCommandIntoDraft: runShellCommandIntoDraftStable,
   });
 
   const onWorktreeSetupWorkLocally = () => {

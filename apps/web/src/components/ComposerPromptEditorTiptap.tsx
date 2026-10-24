@@ -173,6 +173,7 @@ import {
   type AssistantCitationOccurrence,
 } from "./chat/assistantCitationCommentDismissal";
 import { composerCodeBlockHighlight } from "./composerCodeBlockHighlight";
+import { composerShellCommandMarker } from "./composerShellCommand";
 import {
   importPastedComposerText,
   type PastedComposerClipboard,
@@ -1262,6 +1263,7 @@ function createComposerExtensions(richText: boolean) {
     ComposerContextReferenceExtension,
     ComposerChipSelectionExtension,
     ComposerImeSelectAll,
+    composerShellCommandMarker,
     ...(richText
       ? [
           ComposerMarkdownSourceExtension,
