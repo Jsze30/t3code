@@ -40,9 +40,12 @@ import {
   type TerminalSessionStatus,
   type TerminalSummary,
   type TerminalWriteInput,
+  type TerminalRunCommandInput,
+  type TerminalRunCommandResult,
   ClaudeSettings,
   CodexSettings,
   ProviderInstanceId,
+  TerminalRunCommandError,
 } from "@t3tools/contracts";
 import { makeKeyedCoalescingWorker } from "@t3tools/shared/KeyedCoalescingWorker";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
@@ -253,6 +256,11 @@ export class TerminalManager extends Context.Service<
       input: Pick<TerminalWriteInput, "threadId" | "terminalId" | "data" | "expectedPid">,
       canWrite: Effect.Effect<boolean>,
     ) => Effect.Effect<boolean, TerminalError>;
+
+    /** Runs one command to completion in the user's shell, without a terminal session. */
+    readonly runCommand: (
+      input: TerminalRunCommandInput,
+    ) => Effect.Effect<TerminalRunCommandResult, TerminalRunCommandError>;
 
     readonly resize: (
       input: TerminalResizeInput,
@@ -4752,6 +4760,45 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
     );
   });
 
+  const runCommand: TerminalManager["Service"]["runCommand"] = Effect.fn("terminal.runCommand")(
+    function* (input) {
+      const [shell] = yield* resolveShellCandidates(
+        shellResolver,
+        platform,
+        baseEnv,
+        baseEnv.T3CODE_TERMINAL_SHELL,
+      ).pipe(Effect.provideService(FileSystem.FileSystem, fileSystem));
+      const env = createTerminalSpawnEnv(baseEnv, null, platform, yield* HostProcess.HomeDirectory);
+      const result = yield* processRunner
+        .run({
+          command: shell?.shell ?? "sh",
+          args: [
+            ...(shell?.args ?? []),
+            ...(platform === "win32" ? ["-Command"] : ["-lc"]),
+            input.command,
+          ],
+          cwd: input.cwd,
+          env,
+          // No stdin, so a command that waits for input ends instead of hanging.
+          stdin: "",
+          timeout: "2 minutes",
+          timeoutBehavior: "timedOutResult",
+          maxOutputBytes: 64 * 1024,
+          outputMode: "truncate",
+        })
+        .pipe(
+          Effect.mapError(
+            (cause) => new TerminalRunCommandError({ threadId: input.threadId, cause }),
+          ),
+        );
+      return {
+        output: [result.stdout, result.stderr].filter((text) => text.length > 0).join("\n"),
+        exitCode: result.code === null ? null : Number(result.code),
+        timedOut: result.timedOut,
+      };
+    },
+  );
+
   const performWrite = Effect.fn("terminal.write")(function* (
     input: TerminalWriteInput,
     viewerId?: string,
@@ -4979,6 +5026,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
     resyncStream,
     write,
     writeAuthorized,
+    runCommand,
     resize,
     clear,
     close,
