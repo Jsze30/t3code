@@ -214,6 +214,7 @@ import {
   threadGroupDestinations,
   planSidebarThreadDrop,
   resolveAdjacentThreadId,
+  resolveNextDoneThreadKey,
   resolveSidebarSweepKeys,
   resolveSidebarDropTarget,
   resolveSidebarDropVerb,
@@ -241,6 +242,7 @@ import { createSidebarShiftGuard } from "./Sidebar.shiftGuard";
 import { pickSnoozePreset, resolveSnoozePresets, type SnoozePreset } from "./Sidebar.snooze";
 import { deriveProviderEntriesByEnvironment } from "../providerInstances";
 import { useStableCallback } from "../hooks/useStableCallback";
+import { useRestartAgentSession } from "../hooks/useRestartAgentSession";
 import {
   resolveSidebarRouteReveal,
   type SidebarRouteReveal,
@@ -3698,6 +3700,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       handleThreadContextMenu(threadRef, position, source, true),
   );
 
+  const restartAgentSession = useStableCallback(useRestartAgentSession());
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to window keydown for thread navigation shortcuts using the current thread list
   useEffect(() => {
     const onWindowKeyDown = (event: KeyboardEvent, capture: boolean) => {
@@ -3709,7 +3712,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         platform: navigator.platform,
         matchCommand: (candidate) =>
           capture
-            ? threadTraversalDirectionFromCommand(candidate) !== null
+            ? threadTraversalDirectionFromCommand(candidate) !== null ||
+              candidate === "thread.nextDone" ||
+              candidate === "thread.restartSession"
             : threadJumpIndexFromCommand(candidate) !== null,
         readContext: () => threadShortcutContext(routeThreadRef),
       });
@@ -3725,6 +3730,33 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           navigateToThread(scopeThreadRef(targetThread.environmentId, targetThread.id));
         return true;
       };
+      if (capture && command === "thread.nextDone") {
+        navigateToRowKey(
+          resolveNextDoneThreadKey({
+            threadKeys: orderedThreadKeys,
+            currentThreadKey: routeThreadKey,
+            threadByKey,
+            localLastVisitedAtByKey: useUiStateStore.getState().threadLastVisitedAtById,
+          }),
+        );
+        return;
+      }
+      if (capture && command === "thread.restartSession") {
+        const thread = routeThreadKey ? threadByKey.get(routeThreadKey) : undefined;
+        if (!thread) return;
+        event.preventDefault();
+        event.stopPropagation();
+        void restartAgentSession(thread).catch((error: unknown) => {
+          toastManager.add(
+            stackedThreadToast({
+              type: "error",
+              title: "Could not restart agent session",
+              description: error instanceof Error ? error.message : "An error occurred.",
+            }),
+          );
+        });
+        return;
+      }
       // Traversal runs before a focused editor can consume the key. Jumps wait for the
       // bubble phase, because focused widgets (the SSH host suggestions) claim them.
       const traversalDirection = capture ? threadTraversalDirectionFromCommand(command) : null;
@@ -3758,7 +3790,10 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     navigateToDraft,
     navigateToThread,
     orderedRowKeys,
+    orderedThreadKeys,
+    restartAgentSession,
     routeRowKey,
+    routeThreadKey,
     routeThreadRef,
     threadByKey,
   ]);
