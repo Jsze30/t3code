@@ -53,6 +53,7 @@ import {
   filterSearchableThreads,
   groupProjectIdsByEnvironment,
   nextShownOrder,
+  threadLastOpenedAt,
   threadSearchMatchKey,
   threadSearchSubject,
   type ShownOrder,
@@ -214,6 +215,7 @@ import {
   threadGroupDestinations,
   planSidebarThreadDrop,
   resolveAdjacentThreadId,
+  resolveLastOpenedThreadKey,
   resolveNextDoneThreadKey,
   resolveSidebarSweepKeys,
   resolveSidebarDropTarget,
@@ -3737,7 +3739,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             currentThreadKey: routeThreadKey,
             threadByKey,
             localLastVisitedAtByKey: useUiStateStore.getState().threadLastVisitedAtById,
-          }),
+          }) ??
+            resolveLastOpenedThreadKey({
+              threadByKey,
+              currentThreadKey: routeThreadKey,
+              lastOpenedAt: threadLastOpenedAt,
+            }),
         );
         return;
       }
