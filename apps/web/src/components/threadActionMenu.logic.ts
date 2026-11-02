@@ -8,6 +8,7 @@ export type ThreadActionMenuId =
   | "find"
   | "popout"
   | "new-thread-on-branch"
+  | "new-worker"
   | "filter-by-project"
   | "turn-into-project"
   | "project-settings"
@@ -260,6 +261,7 @@ export function buildThreadActionMenuItems(
           },
         ]
       : []),
+    { id: "new-worker", label: "New worker thread", icon: "message-square-plus" },
     ...(state.supports.pinning
       ? [
           state.isPinned

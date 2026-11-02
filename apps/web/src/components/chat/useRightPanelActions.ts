@@ -213,7 +213,8 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
   const closePreviewPanel = () => {
     if (activeThreadRef) {
       const source = panelSurfaceMiniPlayerSource(activeRightPanelSurface);
-      if (source) {
+      // Closing never floats a browser tab; its picture-in-picture button still does.
+      if (source && source.kind !== "browser") {
         floatPanelSurfaceOnClose(activeThreadRef, source, {
           autoShowFloatingPreview: getClientSettings().browserAutoShowFloatingPreview,
           previewState: activePreviewState,
