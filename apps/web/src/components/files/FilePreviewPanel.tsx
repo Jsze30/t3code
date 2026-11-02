@@ -1843,7 +1843,7 @@ function FilePreviewPanelContent({
           ) : null}
         </div>
       ) : null}
-      {relativePath && !attachment && !isHostFile && !canWriteFiles && !fileAccess.isPending ? (
+      {relativePath && !attachment && !canWriteFiles && !fileAccess.isPending ? (
         <div className="shrink-0 border-b px-3 py-1.5 text-2xs text-muted-foreground">
           <T>Read-only connection. Unsaved edits are kept until write access returns.</T>
         </div>
@@ -2027,9 +2027,7 @@ function FilePreviewPanelContent({
                 contents={file.data.contents}
                 // A refresh re-mints embedded images too; their cached URLs keep the old bytes.
                 workspaceMutationId={withRefreshRevision(workspaceMutationId, fileRefreshRevision)}
-                readOnly={
-                  file.data.truncated || file.data.readOnly === true || isHostFile || !canWriteFiles
-                }
+                readOnly={file.data.truncated || file.data.readOnly === true || !canWriteFiles}
                 onPendingChange={handlePendingChange}
               />
             ) : tableDelimiter && renderTable ? (
@@ -2040,10 +2038,7 @@ function FilePreviewPanelContent({
                 truncated={file.data.truncated}
                 delimiter={tableDelimiter}
               />
-            ) : file.data.truncated ||
-              file.data.readOnly === true ||
-              isHostFile ||
-              !canWriteFiles ? (
+            ) : file.data.truncated || file.data.readOnly === true || !canWriteFiles ? (
               <WorkspaceSourcePreview
                 key={`${threadRef.threadId}:${relativePath}`}
                 cwd={cwd}

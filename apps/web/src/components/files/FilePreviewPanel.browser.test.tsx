@@ -463,10 +463,16 @@ describe("source file scroll", () => {
       (_, i) =>
         `Line ${i + 1}. ${"Notes that wrap across the preview. ".repeat(2 + ((i * 7) % 9))}`,
     ).join("\n");
-    // A file outside the workspace is read-only, which CodeView renders.
+    // A read-only file renders in CodeView.
     const hostFile = (reveal: { line: number; requestId: number } | null) => {
       const relativePath = "/outside/notes.txt";
-      state.file = { relativePath, contents, byteLength: contents.length, truncated: false };
+      state.file = {
+        relativePath,
+        contents,
+        byteLength: contents.length,
+        truncated: false,
+        readOnly: true,
+      };
       return (
         <div style={{ height: 400, width: 500, display: "flex", flexDirection: "column" }}>
           {filePreview(relativePath, null, reveal)}
