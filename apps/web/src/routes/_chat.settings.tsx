@@ -1,12 +1,14 @@
 import { workspaceAreaProps } from "../lib/workspaceFocus";
 import { Outlet, createFileRoute, redirect, useLocation, useRouter } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { RotateCcwIcon } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { useSettingsRestore } from "../components/settings/SettingsPanels";
 
 import { AppRouteModal, AppRouteModalClose } from "../components/AppRouteModal";
+import { registerMenuAction } from "../shortcuts/dispatcher";
 import { SettingsBreadcrumb } from "../components/settings/SettingsBreadcrumb";
 import { SettingsSidebarNav } from "../components/settings/SettingsSidebarNav";
 import {
@@ -154,9 +156,13 @@ function SettingsContentLayout() {
       ? environment?.environmentId
       : JSON.stringify(search);
   const [restoreSignal, setRestoreSignal] = useState(0);
+  // Jason's fork: Cmd+, (the desktop menu's Settings item) closes Settings while it is open.
+  const modalActionsRef = useRef<DialogPrimitive.Root.Actions | null>(null);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to the desktop menu, which lives outside React
+  useEffect(() => registerMenuAction("open-settings", () => modalActionsRef.current?.close()), []);
 
   return (
-    <AppRouteModal label={gt`Settings`}>
+    <AppRouteModal label={gt`Settings`} actionsRef={modalActionsRef}>
       <div className="relative flex min-h-0 flex-1">
         <SettingsSidebarNav pathname={navPathname} />
         <div {...contentArea} className="flex min-h-0 min-w-0 flex-1 flex-col">
