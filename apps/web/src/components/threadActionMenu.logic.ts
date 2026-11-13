@@ -9,6 +9,7 @@ export type ThreadActionMenuId =
   | "popout"
   | "new-thread-on-branch"
   | "new-worker"
+  | "leave-lead"
   | "turn-into-project"
   | "project-settings"
   | "pin"
@@ -143,6 +144,8 @@ export interface ThreadActionMenuState {
   readonly canTurnIntoProject?: boolean;
   /** Only for the open thread's menu: elsewhere these shortcuts would act on another thread. */
   readonly shortcutLabel?: (command: KeybindingCommand) => string | null;
+  /** Set for a worker, so it can leave its lead. */
+  readonly isWorker?: boolean;
 }
 
 /**
@@ -429,6 +432,7 @@ export function buildSidebarThreadMenuItems(
             : []),
         ]
       : []),
+    ...(state.isWorker ? [{ id: "leave-lead" as const, label: "Remove from lead" }] : []),
     ...(state.canMoveWorkspace
       ? [
           {
@@ -491,6 +495,7 @@ export function buildSidebarThreadMenuItems(
       ),
     ],
     [
+      { id: "new-worker", label: "New worker thread" },
       ...(state.canPopout
         ? [
             {
@@ -571,6 +576,9 @@ export function buildThreadActionMenuItems(
         ]
       : []),
     { id: "new-worker", label: "New worker thread", icon: "message-square-plus" },
+    ...(state.isWorker
+      ? [{ id: "leave-lead" as const, label: "Remove from lead", icon: "folder-tree" }]
+      : []),
     ...(state.supports.pinning
       ? [
           state.isPinned

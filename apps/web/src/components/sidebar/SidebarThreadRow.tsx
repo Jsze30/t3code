@@ -957,6 +957,10 @@ type SidebarThreadRowProps = {
   showStatus?: boolean;
   /** The thread has workers listed under it. */
   isLead?: boolean;
+  /** A lead's worker list, inside the row so dragging the lead carries it. */
+  workers?: ReactNode;
+  /** Dropping the dragged thread here makes it this thread's worker. */
+  isNestTarget?: boolean;
   /** A sample row in the layout editor: no live git, pull request or issue lookups, no hover card. */
   preview?: boolean | undefined;
 };
@@ -1327,8 +1331,11 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     shouldRecede &&
       (status === "preparing" || status === "working") &&
       "opacity-70 transition-opacity hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none",
-    isFileDragOver && "ring-1 ring-inset ring-primary/70",
-    isFileDragOver && !props.isActive && !isSelected && "bg-sidebar-row-hover",
+    (isFileDragOver || props.isNestTarget) && "ring-1 ring-inset ring-primary/70",
+    (isFileDragOver || props.isNestTarget) &&
+      !props.isActive &&
+      !isSelected &&
+      "bg-sidebar-row-hover",
     props.sortable?.isDragging &&
       "bg-sidebar bg-linear-to-b from-sidebar-row-active to-sidebar-row-active text-sidebar-foreground opacity-100 shadow-lg",
   );
@@ -1927,6 +1934,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               props.lastInGroup && "before:rounded-b-md",
               projectIconTintClassName(props.groupTint),
             ),
+          // A dragged worker follows the pointer as a floating copy, so its row only marks the spot.
+          sortable?.isDragging && props.showStatus && "opacity-40",
         )}
       >
         {outline && props.dragInGroup !== false ? (
@@ -2185,6 +2194,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         "list-none py-0.5 [content-visibility:auto]",
         sortable?.isDragging && "relative z-20",
         props.dragInGroup && "ps-5",
+        // The lead's workers travel with it, so they need a surface over the rows they pass.
+        sortable?.isDragging && props.workers && "rounded-md bg-sidebar shadow-lg",
       )}
       style={{ ...sortableRootProps.style, containIntrinsicSize: `auto ${cardHeight}` }}
     >
@@ -2366,6 +2377,10 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
           {metaLine}
         </div>
       </ThreadHoverCardTrigger>
+      {props.workers ? (
+        // Pressing a worker must not start dragging the lead around it.
+        <div onPointerDown={(event) => event.stopPropagation()}>{props.workers}</div>
+      ) : null}
     </li>
   );
 });
