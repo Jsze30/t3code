@@ -296,6 +296,12 @@ import { onNavigationBlocked } from "../lib/navigationBlockers";
 import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
 import { SidebarProjectScopeMenu } from "./sidebar/SidebarProjectScopeMenu";
 import {
+  SidebarEnvironmentFilter,
+  type SidebarEnvironmentOption,
+  useSidebarEnvironmentFilter,
+} from "./sidebar/SidebarEnvironmentFilter";
+import { scopeToEnvironment } from "./sidebar/sidebarEnvironmentFilter.logic";
+import {
   composerDraftHasUserContent,
   DraftId,
   useComposerDraftStore,
@@ -1190,6 +1196,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     routeTarget?.kind === "draft" ? store.getPromotedDraftRedirect(routeTarget.draftId) : null,
   );
   const environmentMachineById = useEnvironmentMachines();
+  const [storedEnvironmentFilter, setStoredEnvironmentFilter] = useSidebarEnvironmentFilter();
   const projectGroupsRef = useRef(projectGroups);
   const persistedProjectScopeKeys = useUiStateStore((store) => store.sidebarProjectScopeKeys);
   const setPersistedProjectScopeKeys = useUiStateStore((store) => store.setSidebarProjectScopeKeys);
@@ -1287,6 +1294,29 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     canClearMissingScope: allProjectSnapshotsReady && allProjectConfigsReady,
   });
   const isSearchingThreads = threadSearchQuery.trim().length > 0;
+  const environmentFilterOptions: ReadonlyArray<SidebarEnvironmentOption> = [
+    ...new Set(projects.map((project) => project.environmentId)),
+  ].map((environmentId) => ({
+    environmentId,
+    label: environmentLabelById.get(environmentId) ?? environmentId,
+    machine: environmentMachineById.get(environmentId) ?? "server",
+  }));
+  // A filter for an environment that has gone reads as every environment.
+  const environmentFilter = environmentFilterOptions.some(
+    (option) => option.environmentId === storedEnvironmentFilter,
+  )
+    ? storedEnvironmentFilter
+    : null;
+  const filteredScopeProjectKeys = scopeToEnvironment(
+    chosenScopeProjectKeys,
+    projects,
+    environmentFilter,
+  );
+  const setEnvironmentFilter = (environmentId: string | null) => {
+    clearSelection();
+    setStoredEnvironmentFilter(environmentId);
+    scrollSidebarToTop(sidebarContentRef.current);
+  };
   const threads = useQuietThreadShells(isSearchingThreads);
   const promotingDraftThreadKeys = usePromotingDraftThreadKeys();
   const listedThreads =
@@ -1324,7 +1354,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     routeKey: routeRevealKey,
     routeKeyInPlace,
     isSearching: isSearchingThreads,
-    scopedProjectKeys: chosenScopeProjectKeys,
+    scopedProjectKeys: filteredScopeProjectKeys,
     delegatedUnderParent,
     // An unsent draft's key names no thread, so it never scans the list.
     findThread: (key) =>
@@ -1350,7 +1380,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     if (!revealWidensScope) return;
     clearSelection();
     setPersistedProjectScopeKeys([]);
-  }, [clearSelection, revealWidensScope, setPersistedProjectScopeKeys]);
+    setStoredEnvironmentFilter(null);
+  }, [clearSelection, revealWidensScope, setPersistedProjectScopeKeys, setStoredEnvironmentFilter]);
   const revealActiveRow = useActiveRowReveal(routeReveal, routeRevealKey, routeKeyInPlace);
   const [departingThreadKey, setDepartingThreadKey] = useState<string | null>(null);
   if (departingThreadKey !== null && departingThreadKey !== routeThreadKey) {
@@ -1363,7 +1394,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const rowLayout = MY_SIDEBAR_ROW_LAYOUT;
   const scopedProjectGroups = revealWidensScope ? [] : chosenProjectGroups;
   const scopedProjectRefs = scopedProjectGroups.flatMap((project) => project.memberProjectRefs);
-  const scopedProjectKeys = revealWidensScope ? null : chosenScopeProjectKeys;
+  const scopedProjectKeys = revealWidensScope ? null : filteredScopeProjectKeys;
   const searchEnvironmentLabels =
     environmentLabelById.size > 1
       ? Object.fromEntries(
@@ -3847,6 +3878,15 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           <SidebarGroup className="z-[1]">
             <SidebarThreadHeader
               hasProjects={projectGroups.length > 0}
+              environmentFilter={
+                environmentFilterOptions.length > 1 ? (
+                  <SidebarEnvironmentFilter
+                    environments={environmentFilterOptions}
+                    value={revealWidensScope ? null : environmentFilter}
+                    onChange={setEnvironmentFilter}
+                  />
+                ) : null
+              }
               projectScope={
                 <SidebarProjectScopeMenu
                   scopeGroups={scopeGroups}
