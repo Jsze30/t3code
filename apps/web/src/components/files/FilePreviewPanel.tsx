@@ -28,6 +28,7 @@ import {
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import {
+  getFiletypeFromFileName,
   normalizeLineBreaks,
   VirtualizedFile,
   type File as FileInstance,
@@ -61,6 +62,7 @@ import {
   useRef,
   useState,
   type ComponentProps,
+  type CSSProperties,
   type RefObject,
 } from "react";
 
@@ -106,6 +108,7 @@ import { BrowserDocumentFrame, isPdfPreviewFile } from "./BrowserDocumentFrame";
 import { DelimitedTablePreview } from "./DelimitedTablePreview";
 import { PreviewImage } from "./PreviewImage";
 import FileBrowserPanel from "./FileBrowserPanel";
+import { detectIndentSize, installFileEditorIndent } from "./fileEditorIndent";
 import { FileExplorerPane } from "./FileExplorerPane";
 import { FileBreadcrumbs } from "./FileBreadcrumbs";
 import { breadcrumbPathOf, retainedBreadcrumbTrail, trailChildOf } from "./filePath";
@@ -1151,6 +1154,14 @@ function EditableFileSurface({
       onDismiss: () => setSelectedRange(null),
     });
   }, [hasOpenCommentForm, setSelectedRange]);
+  const python = getFiletypeFromFileName(relativePath) === "python";
+  const indentSize = detectIndentSize(externalFile.contents) ?? (python ? 4 : 2);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- React has no native beforeinput with inputType, which Enter arrives as
+  useEffect(() => {
+    const root = surfaceRef.current;
+    if (!root) return;
+    return installFileEditorIndent({ root, editor: () => editorRef.current, indentSize, python });
+  }, [indentSize, python]);
   const handleLineSelectionEnd = (range: SelectedLineRange | null) => {
     setSelectedRange(range);
     if (range) {
@@ -1177,7 +1188,11 @@ function EditableFileSurface({
 
   return (
     <EditProvider createEditor={createFileEditor}>
-      <div ref={surfaceRef} className="flex min-h-0 flex-1">
+      <div
+        ref={surfaceRef}
+        className="flex min-h-0 flex-1"
+        style={{ "--diffs-tab-size": indentSize } as CSSProperties}
+      >
         <Virtualizer
           className="file-preview-virtualizer min-h-0 flex-1 overflow-auto"
           config={{
