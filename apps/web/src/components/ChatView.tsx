@@ -4048,6 +4048,7 @@ export default function ChatView(props: ChatViewProps) {
         onOpenFile: openFileSurfaceStable,
         onAttachFile: canAttachPreviewFile ? onAttachPreviewFile : undefined,
         onPendingChange: handleFilePendingChangeStable,
+        onRunInTerminal: runShellCommandStable,
       }}
     />
   ) : null;
