@@ -82,7 +82,7 @@ import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "~/hoo
 import { useDiffThemeName } from "~/lib/diffRendering";
 import { observeResize } from "~/lib/observeResize";
 import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
-import { cn } from "~/lib/utils";
+import { cn, isMacPlatform } from "~/lib/utils";
 import { requestWorkspaceFocus } from "~/lib/workspaceFocus";
 import type { ChatFileAttachment } from "~/types";
 import { isHostPath } from "@t3tools/shared/path";
@@ -1770,7 +1770,9 @@ function FilePreviewPanelContent({
     if (
       !runCommand ||
       event.key.toLowerCase() !== "r" ||
-      !(event.metaKey || event.ctrlKey) ||
+      (isMacPlatform(navigator.platform)
+        ? !event.metaKey || event.ctrlKey
+        : !event.ctrlKey || event.metaKey) ||
       event.shiftKey ||
       event.altKey ||
       !(event.target instanceof Node) ||
