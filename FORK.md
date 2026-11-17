@@ -90,6 +90,7 @@ Chat:
 - In the right panel's editor, Tab follows the file's own indent size (4 for Python), and Enter keeps the indent, adding a level after a `:` (Python) or an opening bracket and stepping back after `return`.
 - While typing a name in the right panel's editor, grey text finishes it from names already in the file, and Tab accepts it.
 - Script files (Python, JS/TS, shell, Ruby, Go and a few more) get a play button in the right panel that saves the file and runs it in the terminal; Ctrl+R in the file panel does the same.
+- Pressing F while the right panel has focus (but not while typing in it) maximizes it, and pressing F again restores it.
 
 App and server:
 
