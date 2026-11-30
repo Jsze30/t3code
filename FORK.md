@@ -69,7 +69,7 @@ Sidebar:
   Dragging a lead carries its workers with it.
 - Worker rows are slim and say Working or Done, and finished workers rise above running ones.
 - Lead cards have a network icon.
-- Cards have no branch line (branch, diff counts and provider icons).
+- Cards have no branch line (branch, diff counts and provider icons), whatever the Sidebar thread rows setting says, so that setting is hidden.
 - Pinned threads sit under Pinned and Active dividers instead of showing a pin icon.
 - Next and previous thread wrap around at the ends.
 - With threads on more than one environment, a header button filters the list to one environment.
@@ -84,7 +84,6 @@ Chat:
 - New threads start with the thread panel closed, and the header has no thread details button (its shortcut still works).
 - Every model defaults to high effort and fast mode when it offers them.
 - Closing the right panel with a browser tab open just closes it, instead of floating the browser over chat.
-- Cmd+U opens the usage page and also closes it, going back to where you were.
 - Cmd+, opens Settings and also closes it, going back to where you were.
 - Files outside the project (like `~/.claude/CLAUDE.md`) can be edited in the right panel, not just read.
   Saving only overwrites existing files, and never touches T3's own data or git folders.
