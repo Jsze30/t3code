@@ -21,6 +21,7 @@ import { thirdPartyLicensesPlugin } from "../../scripts/lib/third-party-licenses
 import { desktopFrontendPlugin } from "./vite/desktopFrontend";
 import { tailwindPlugins } from "./vite/tailwind";
 import { warmBundledDevPlugin } from "./vite/warmBundledDev";
+import { j4RenamePlugin } from "./vite/j4Rename";
 import { formatAppDisplayName, resolveWebAppStageLabel } from "./src/branding.logic";
 
 const repoEnv = loadRepoEnv();
@@ -432,6 +433,7 @@ export default defineConfig(({ command, mode }) => {
             ],
           }),
       tanstackRouter({ autoCodeSplitting: true }),
+      j4RenamePlugin(),
       // Hashes each <T> and message template before React Compiler reads the file. Builds only until generaltranslation/gt#3093: it doubles dev start, and the runtime computes the same hashes.
       { ...gtCompiler(), apply: "build" },
       react({ compiler: true }),
