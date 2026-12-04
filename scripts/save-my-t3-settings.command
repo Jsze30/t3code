@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Double-click to save this Mac's T3 Code (Jason) settings into the fork, so new Macs start with them.
+# Double-click to save this Mac's J4 Code settings into the fork, so new Macs start with them.
 set -euo pipefail
 
 cd "${0:A:h}/.."

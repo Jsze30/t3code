@@ -1,6 +1,6 @@
 ---
 name: update-my-t3
-description: Update Jason's T3 Code fork and installed app. Rebases the jason branch onto the official pingdotgg/t3code main, fixes conflicts so his changes keep working, checks, pushes, and reinstalls "T3 Code (Jason)". Use when Jason says "update".
+description: Update Jason's T3 Code fork and installed app. Rebases the jason branch onto the official pingdotgg/t3code main, fixes conflicts so his changes keep working, checks, pushes, and reinstalls "J4 Code". Use when Jason says "update".
 ---
 
 # Update my T3
