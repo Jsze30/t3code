@@ -1,7 +1,7 @@
 # Jason's T3 Code fork
 
 This is Jason's fork of [pingdotgg/t3code](https://github.com/pingdotgg/t3code).
-It installs as its own app, "T3 Code (Jason)", next to the official one, with its own data in `~/.t3-jason`.
+It installs as its own app, "J4 Code", next to the official one, with its own data in `~/.t3-jason`.
 Work happens on the `jason` branch, not `main`.
 
 ## Install on a new Mac
@@ -16,7 +16,7 @@ Work happens on the `jason` branch, not `main`.
 
 4. Build and install the app: `~/Documents/Coding/t3code/scripts/update-my-t3.command`
 
-The script builds the desktop app, puts "T3 Code (Jason)" in /Applications with the saved [settings](#settings), and opens it.
+The script builds the desktop app, puts "J4 Code" in /Applications with the saved [settings](#settings), and opens it.
 On a fresh checkout, it copies `.env.example` to `.env` so T3 Connect is available, preserving any existing `.env`.
 It only works on macOS.
 
@@ -94,7 +94,7 @@ Chat:
 
 App and server:
 
-- Installs as "T3 Code (Jason)" with its data in `~/.t3-jason`, signed with a fixed local certificate.
+- Installs as "J4 Code", with a J4 icon on the Mac, its data in `~/.t3-jason`, and a fixed local signing certificate.
 - While signed in to T3 Connect, the sidebar's Settings button is your avatar; its menu starts with Settings, and Settings has no avatar of its own.
 - The avatar menu offers Switch to the other of the last two Google accounts signed in on this Mac.
   It signs out and goes straight to Google sign-in for that account; on the web it opens sign-in with the email filled in.

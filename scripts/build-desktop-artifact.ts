@@ -2785,7 +2785,8 @@ export function resolveDesktopBuildIconAssets(version: string): DesktopBuildIcon
   }
 
   return {
-    macIconPng: BRAND_ASSET_PATHS.productionMacIconPng,
+    // Jason's fork: the Mac app shows a J4 icon (assets/jason, made from upstream's icon).
+    macIconPng: "assets/jason/j4-macos-1024.png",
     linuxIconPng: BRAND_ASSET_PATHS.productionLinuxIconPng,
     windowsIconIco: BRAND_ASSET_PATHS.productionWindowsIconIco,
   };

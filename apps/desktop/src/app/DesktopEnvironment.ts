@@ -107,7 +107,8 @@ export function resolveDesktopAppBranding(input: {
   return {
     baseName: APP_BASE_NAME,
     stageLabel,
-    displayName: `${APP_BASE_NAME} (${stageLabel})`,
+    // Jason's fork: the installed app is called J4 Code.
+    displayName: stageLabel === "Jason" ? "J4 Code" : `${APP_BASE_NAME} (${stageLabel})`,
   };
 }
 

@@ -2,7 +2,9 @@
 # Double-click to pull the latest fork, rebuild the desktop app, and reinstall it.
 set -euo pipefail
 
-app="T3 Code (Jason).app"
+app="J4 Code.app"
+# The app was called this before, so quit and remove it too.
+old_app="T3 Code (Jason).app"
 cd "${0:A:h}/.."
 
 git switch jason
@@ -12,6 +14,8 @@ if [[ ! -e .env ]]; then
 fi
 vp i
 vp run dist:desktop:dmg
+# The build rewrites generated files; left edited, they make the next run's pull refuse.
+git diff --name-only -- '*.generated.*' | xargs -r git checkout --
 
 dmg=$(ls -t release/*.dmg | head -1)
 mnt=$(mktemp -d)
@@ -28,10 +32,13 @@ if security find-identity -p codesigning | grep -q "\"$signing_identity\""; then
 fi
 
 # Quit only after the build succeeds so running agents keep working until then.
-osascript -e "quit app \"${app%.app}\"" || true
-while [[ $(osascript -e "application \"${app%.app}\" is running") == true ]]; do sleep 1; done
+for name in "${app%.app}" "${old_app%.app}"; do
+  [[ -e "/Applications/$name.app" ]] || continue
+  osascript -e "quit app \"$name\"" || true
+  while [[ $(osascript -e "application \"$name\" is running") == true ]]; do sleep 1; done
+done
 
-rm -rf "/Applications/$app"
+rm -rf "/Applications/$app" "/Applications/$old_app"
 mv "$staged/$app" "/Applications/$app"
 # A new Mac starts with the settings saved by save-my-t3-settings.command. Never overwrite.
 mkdir -p "$HOME/.t3-jason/userdata"
