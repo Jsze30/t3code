@@ -95,6 +95,7 @@ Chat:
 App and server:
 
 - Installs as "J4 Code", with a J4 icon on the Mac, its data in `~/.t3-jason`, and a fixed local signing certificate.
+  The app's text and sidebar logo say J4 Code too (swapped at build time), except mentions of the official phone app.
 - While signed in to T3 Connect, the sidebar's Settings button is your avatar; its menu starts with Settings, and Settings has no avatar of its own.
 - The avatar menu offers Switch to the other of the last two Google accounts signed in on this Mac.
   It signs out and goes straight to Google sign-in for that account; on the web it opens sign-in with the email filled in.
