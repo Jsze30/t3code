@@ -48,7 +48,7 @@ interface ComposerPrimaryActionsProps {
   isRunning: boolean;
   canInterrupt: boolean;
   runId?: string | null;
-  followUpBehavior?: "queue" | "steer";
+  followUpBehavior?: "queue" | "steer" | "restart";
   canSteer?: boolean;
   alternateShortcutLabel?: string | null;
   /** Dictation is running; Send finishes it and submits once the transcript lands. */
@@ -409,7 +409,9 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
         : isQueuing
           ? gt`Queue message`
           : isRunning
-            ? gt`Steer message`
+            ? followUpBehavior === "restart"
+              ? gt`Interrupt and send`
+              : gt`Steer message`
             : gt`Submit message`;
   const submitStatus = isEnvironmentUnavailable
     ? gt`Environment disconnected`
@@ -425,13 +427,17 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
             : null));
   const modifier = isMacPlatform(navigator.platform) ? "⌘" : "Ctrl";
   const dispatchTooltip =
-    alternateAction === "queue"
+    followUpBehavior === "restart"
       ? alternateShortcutLabel
-        ? gt`Click to steer, ${{ modifier }}-click or ${{ shortcut: alternateShortcutLabel }} to queue`
-        : gt`Click to steer, ${{ modifier }}-click to queue`
-      : alternateShortcutLabel
-        ? gt`Click to queue, ${{ modifier }}-click or ${{ shortcut: alternateShortcutLabel }} to steer`
-        : gt`Click to queue, ${{ modifier }}-click to steer`;
+        ? gt`Click to interrupt and send, ${{ modifier }}-click or ${{ shortcut: alternateShortcutLabel }} to queue`
+        : gt`Click to interrupt and send, ${{ modifier }}-click to queue`
+      : alternateAction === "queue"
+        ? alternateShortcutLabel
+          ? gt`Click to steer, ${{ modifier }}-click or ${{ shortcut: alternateShortcutLabel }} to queue`
+          : gt`Click to steer, ${{ modifier }}-click to queue`
+        : alternateShortcutLabel
+          ? gt`Click to queue, ${{ modifier }}-click or ${{ shortcut: alternateShortcutLabel }} to steer`
+          : gt`Click to queue, ${{ modifier }}-click to steer`;
   const submitTooltip =
     submitStatus ??
     (compactsBeforeSend
