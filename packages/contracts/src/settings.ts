@@ -560,7 +560,7 @@ export const ClientSettingsSchema = Schema.Struct({
   sendShortcut: Schema.Literals(["enter", "mod-enter-multiline", "mod-enter"]).pipe(
     Schema.withDecodingDefault(Effect.succeed("enter")),
   ),
-  followUpBehavior: Schema.Literals(["queue", "steer"]).pipe(
+  followUpBehavior: Schema.Literals(["queue", "steer", "restart"]).pipe(
     Schema.withDecodingDefault(Effect.succeed("steer")),
   ),
   sideThreadOpenTarget: SideThreadOpenTarget.pipe(

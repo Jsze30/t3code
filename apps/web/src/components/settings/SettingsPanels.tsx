@@ -1425,10 +1425,10 @@ export function ChatSettingsPanel() {
           {...setting("follow-up-behavior")}
           description={
             settings.sendShortcut === "mod-enter-multiline"
-              ? gt`Queue follow-ups while the agent runs or steer the current run. Press ${{ modifier: modifierLabel }} + Enter for single-line prompts or ${{ modifier: modifierLabel }} + Shift + Enter for multiline prompts to do the opposite for one message.`
+              ? gt`Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ${{ modifier: modifierLabel }} + Enter for single-line prompts or ${{ modifier: modifierLabel }} + Shift + Enter for multiline prompts to do the opposite for one message.`
               : settings.sendShortcut === "mod-enter"
-                ? gt`Queue follow-ups while the agent runs or steer the current run. Press ${{ modifier: modifierLabel }} + Shift + Enter to do the opposite for one message.`
-                : gt`Queue follow-ups while the agent runs or steer the current run. Press ${{ modifier: modifierLabel }} + Enter to do the opposite for one message.`
+                ? gt`Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ${{ modifier: modifierLabel }} + Shift + Enter to do the opposite for one message.`
+                : gt`Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ${{ modifier: modifierLabel }} + Enter to do the opposite for one message.`
           }
           resetAction={
             settings.followUpBehavior !== DEFAULT_UNIFIED_SETTINGS.followUpBehavior ? (
@@ -1446,7 +1446,7 @@ export function ChatSettingsPanel() {
             <Select
               value={settings.followUpBehavior}
               onValueChange={(value) => {
-                if (value === "queue" || value === "steer") {
+                if (value === "queue" || value === "steer" || value === "restart") {
                   updateSettings({ followUpBehavior: value });
                 }
               }}
@@ -1457,7 +1457,11 @@ export function ChatSettingsPanel() {
                 aria-label={gt`Follow-up behavior`}
               >
                 <SelectValue>
-                  {settings.followUpBehavior === "queue" ? gt`Queue` : gt`Steer`}
+                  {settings.followUpBehavior === "queue"
+                    ? gt`Queue`
+                    : settings.followUpBehavior === "restart"
+                      ? gt`Interrupt`
+                      : gt`Steer`}
                 </SelectValue>
               </SelectTrigger>
               <SelectPopup align="end" alignItemWithTrigger={false}>
@@ -1466,6 +1470,9 @@ export function ChatSettingsPanel() {
                 </SelectItem>
                 <SelectItem value="steer">
                   <T>Steer</T>
+                </SelectItem>
+                <SelectItem value="restart">
+                  <T>Interrupt</T>
                 </SelectItem>
               </SelectPopup>
             </Select>

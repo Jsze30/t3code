@@ -208,7 +208,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
   isRunning: boolean;
   canInterrupt: boolean;
   runId: string | null;
-  followUpBehavior: "queue" | "steer";
+  followUpBehavior: "queue" | "steer" | "restart";
   canSteer: boolean;
   alternateShortcutLabel: string | null;
   stopShortcutLabel?: string | null;
