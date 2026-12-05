@@ -16296,6 +16296,33 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
           yield* Fiber.joinAll(moves).pipe(Effect.timeoutOption(Math.max(0, remaining)));
         });
 
+        // Jason's fork: a running command moves to the background too (like Ctrl+B), so a steer
+        // is read right away instead of after the command, which keeps running.
+        const backgroundForegroundCommands = Effect.fnUntraced(function* (
+          live: ClaudeLiveQueryContext,
+          turn: ActiveClaudeTurnContext,
+          deadline: number,
+        ) {
+          const moves: Array<Fiber.Fiber<void>> = [];
+          for (const [toolUseId, call] of turn.toolCalls) {
+            if (call.toolName !== "Bash") continue;
+            moves.push(
+              yield* live.query.backgroundTasks(toolUseId).pipe(
+                Effect.asVoid,
+                Effect.catch((cause) =>
+                  Effect.logWarning("orchestration-v2.claude-steer-background-command-failed", {
+                    toolUseId,
+                    cause,
+                  }),
+                ),
+                Effect.forkIn(sessionScope),
+              ),
+            );
+          }
+          const remaining = deadline - (yield* Clock.currentTimeMillis);
+          yield* Fiber.joinAll(moves).pipe(Effect.timeoutOption(Math.max(0, remaining)));
+        });
+
         const steerTurn = Effect.fn("ClaudeAdapterV2.steerTurn")(
           function* (turnInput: ProviderAdapter.ProviderAdapterV2SteerInput) {
             modelCatalog = yield* loadModelCatalog;
@@ -16409,6 +16436,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
               }
             };
             yield* backgroundForegroundSubagents(existing, backgroundDeadline);
+            yield* backgroundForegroundCommands(existing, currentTurn, backgroundDeadline);
             if (liveSteerSelection !== undefined) {
               yield* applySelectionLive(existing, liveSteerSelection);
             }
