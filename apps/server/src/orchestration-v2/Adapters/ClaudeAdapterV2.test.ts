@@ -2576,7 +2576,7 @@ describe("ClaudeAdapterV2 attachments", () => {
         }
         yield* steering;
 
-        assert.equal(offeredMessages[1]?.priority, "next");
+        assert.equal(offeredMessages[1]?.priority, "now");
         assert.deepEqual(offeredMessages[1]?.message.content, expectedContent);
         const documentPath = path.join(attachmentsDir, attachmentRelativePath(document)!);
         for (const scenario of [
@@ -5218,7 +5218,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       assert.lengthOf(harness.offeredMessages, 1);
 
       yield* steer("plain-steer", "also check $HOME/cache and $unknown-skill");
-      assert.equal(harness.offeredMessages[1]?.priority, "next");
+      assert.equal(harness.offeredMessages[1]?.priority, "now");
     }).pipe(
       Effect.provide(
         Layer.mergeAll(
@@ -7660,7 +7660,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
             attachments: [],
           },
         });
-        assert.equal(harness.offeredMessages[1]?.priority, "next");
+        assert.equal(harness.offeredMessages[1]?.priority, "now");
       }
       const partialText = "The audit covers the `integ";
       const thinkingFrame = (event: unknown) =>
