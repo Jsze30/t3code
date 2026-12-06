@@ -16495,6 +16495,17 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             ),
         );
 
+        // Jason's fork: "next" waits for the reply Claude is writing to finish. With no tool call
+        // or subagent running, "now" is safe (it only cancels those), so the steer cuts the reply.
+        const isOnlyWriting = Effect.fnUntraced(function* (turn: ActiveClaudeTurnContext) {
+          if (turn.toolCalls.size > 0) return false;
+          const backgrounded = yield* Ref.get(backgroundedSubagentTaskIds);
+          for (const [taskId, subagent] of yield* Ref.get(sessionSubagentsByTaskId)) {
+            if (subagent.task.status === "running" && !backgrounded.has(taskId)) return false;
+          }
+          return true;
+        });
+
         const steerTurn = Effect.fn("ClaudeAdapter.steerTurn")(
           function* (turnInput: ProviderAdapter.ProviderAdapterSteerInput) {
             modelCatalog = yield* loadModelCatalog;
@@ -16611,6 +16622,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             if (liveSteerSelection !== undefined) {
               yield* applySelectionLive(existing, liveSteerSelection);
             }
+            const steerPriority = (yield* isOnlyWriting(currentTurn)) ? "now" : "next";
             // The turn can end while the message is prepared or the selection changes.
             // A steer offered then would start a new turn the orchestrator never
             // asked for, so the steer fails and the orchestrator starts the follow-up turn.
@@ -16643,9 +16655,9 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             });
             yield* emitSteerStatus(currentTurn, messageId, "pending");
             yield* Effect.uninterruptibleMask((restore) =>
-              restore(existing.query.offer(userMessage, commitOffer)).pipe(
-                Effect.tap(() => Effect.sync(commitOffer)),
-              ),
+              restore(
+                existing.query.offer({ ...userMessage, priority: steerPriority }, commitOffer),
+              ).pipe(Effect.tap(() => Effect.sync(commitOffer))),
             ).pipe(
               Effect.onError(() =>
                 currentTurn.pendingSteers.delete(steerUuid)
