@@ -4389,6 +4389,7 @@ export default function ChatView(props: ChatViewProps) {
                 attachFollowComposerOverlay(overlay);
               }}
               inert={isRevertingCheckpoint}
+              data-workspace-focus-hold
               data-chat-composer-overlay="true"
               className={
                 isDraftHeroState
