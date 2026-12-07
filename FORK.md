@@ -93,6 +93,7 @@ Chat:
 - Cmd+G while the right panel has focus maximizes it, and pressing it again restores it.
 - Steering a Claude turn moves its running command to the background (like Ctrl+B), so Claude reads the steer right away while the command keeps running.
   If Claude is only writing a reply, the steer cuts it off, and Claude answers and then picks the reply back up.
+  The same goes for waiting on a T3 thread: the wait stops, Claude answers, and then waits again.
 - Settings, Chat, Follow-up behavior has a third choice, Interrupt: a message sent mid-turn stops the running step right away and starts a new turn with it, instead of steering and waiting for the agent to read it.
 
 App and server:

@@ -3130,6 +3130,10 @@ export const CLAUDE_READ_ONLY_T3_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
   "mcp__t3-code__t3_submit_output",
 ];
 
+const CLAUDE_STEER_CANCELLABLE_WAIT_TOOLS: ReadonlySet<string> = new Set([
+  "mcp__t3-code__t3_thread_wait",
+]);
+
 // The name this adapter registers T3's MCP server under, and so the one Claude gives for it.
 const CLAUDE_T3_MCP_SERVER = "t3-code";
 
@@ -16323,10 +16327,13 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
           yield* Fiber.joinAll(moves).pipe(Effect.timeoutOption(Math.max(0, remaining)));
         });
 
-        // Jason's fork: "next" waits for the reply Claude is writing to finish. With no tool call
-        // or subagent running, "now" is safe (it only cancels those), so the steer cuts the reply.
-        const isOnlyWriting = Effect.fnUntraced(function* (turn: ActiveClaudeTurnContext) {
-          if (turn.toolCalls.size > 0) return false;
+        // Jason's fork: "next" waits for the reply Claude is writing, or the tool call it is in,
+        // to finish. "now" cancels running tool calls, so it is used only when nothing but a
+        // wait is running: a cancelled wait loses nothing, and Claude can wait again.
+        const canCutIn = Effect.fnUntraced(function* (turn: ActiveClaudeTurnContext) {
+          for (const call of turn.toolCalls.values()) {
+            if (!CLAUDE_STEER_CANCELLABLE_WAIT_TOOLS.has(call.toolName)) return false;
+          }
           const backgrounded = yield* Ref.get(backgroundedSubagentTaskIds);
           for (const [taskId, subagent] of yield* Ref.get(sessionSubagentsByTaskId)) {
             if (subagent.task.status === "running" && !backgrounded.has(taskId)) return false;
@@ -16451,7 +16458,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
             if (liveSteerSelection !== undefined) {
               yield* applySelectionLive(existing, liveSteerSelection);
             }
-            const steerPriority = (yield* isOnlyWriting(currentTurn)) ? "now" : "next";
+            const steerPriority = (yield* canCutIn(currentTurn)) ? "now" : "next";
             // The turn can end while the moves or the selection change are answered.
             // A steer offered then would start a new turn the orchestrator never
             // asked for, so the steer fails and the orchestrator starts the follow-up turn.
