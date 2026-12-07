@@ -92,6 +92,7 @@ Chat:
 - Script files (Python, JS/TS, shell, Ruby, Go and a few more) get a play button in the right panel that saves the file and runs it in the terminal; Cmd+R in the file panel does the same, while Cmd+R anywhere else still reloads the app.
 - Cmd+G while the right panel has focus maximizes it, and pressing it again restores it.
 - Steering a Claude turn that is only writing a reply cuts the reply off, so Claude answers the steer and then picks the reply back up.
+  The same goes for waiting on a T3 thread: the wait stops, Claude answers, and then waits again.
 - Settings, Chat, Follow-up behavior has a third choice, Interrupt: a message sent mid-turn stops the running step right away and starts a new turn with it, instead of steering and waiting for the agent to read it.
 
 App and server:
