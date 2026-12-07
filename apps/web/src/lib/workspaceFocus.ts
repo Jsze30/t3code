@@ -311,6 +311,8 @@ export function createWorkspaceFocusController(doc: Document) {
         !doc.hasFocus() ||
         // Scrolling swaps these out; focusing elsewhere would pull a screen reader's cursor along.
         lost.closest("[inert][data-workspace-scroll-swap]") ||
+        // Jason's fork: a composer locked for a rewind refocuses itself when it unlocks.
+        lost.closest("[inert][data-workspace-focus-hold]") ||
         (isWorkspaceElementVisible(lost) && !lost.matches(":disabled"))
       )
         return;
