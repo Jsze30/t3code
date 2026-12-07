@@ -91,7 +91,7 @@ Chat:
 - While typing a name in the right panel's editor, grey text finishes it from names already in the file, and Tab accepts it.
 - Script files (Python, JS/TS, shell, Ruby, Go and a few more) get a play button in the right panel that saves the file and runs it in the terminal; Cmd+R in the file panel does the same, while Cmd+R anywhere else still reloads the app.
 - Cmd+G while the right panel has focus maximizes it, and pressing it again restores it.
-- Pressing Up in an empty composer after stopping a turn before the agent produced anything takes that message back out of the thread and puts it in the composer, so resending it doesn't duplicate it.
+- Pressing Up in an empty composer after stopping a turn before the agent produced anything (thinking aside) takes that message, and any stopped empty ones right before it, back out of the thread and puts it in the composer, so resending it doesn't duplicate it.
 - Steering a Claude turn moves its running command to the background (like Ctrl+B), so Claude reads the steer right away while the command keeps running.
   If Claude is only writing a reply, the steer cuts it off, and Claude answers and then picks the reply back up.
   The same goes for waiting on a T3 thread: the wait stops, Claude answers, and then waits again.

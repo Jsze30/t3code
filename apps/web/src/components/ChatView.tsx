@@ -3424,7 +3424,7 @@ export default function ChatView(props: ChatViewProps) {
     if (!supportsConversationRollback || phase === "running" || isSendBusy) return false;
     const stopped = findStoppedEmptyPrompt({
       entries: timelineEntries,
-      latestRun: activeLatestRun,
+      runs: serverProjection?.runs ?? EMPTY_RUNS,
       revertTurnCountByUserMessageId: deriveRevertTurnCountByUserMessageId({
         timelineEntries,
         checkpoints: turnDiffSummaries,
