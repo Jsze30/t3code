@@ -518,6 +518,7 @@ export interface ChatComposerProps {
   activeThread: Thread | undefined;
   activeThreadRuns: ReadonlyArray<OrchestrationV2Run>;
   readPromptHistory: () => ComposerPromptHistory;
+  rewindStoppedPrompt?: () => boolean;
   forceExpandedOnMobile: boolean;
   projectSelectionRequired: boolean;
 
@@ -746,6 +747,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     activeThread,
     activeThreadRuns,
     readPromptHistory,
+    rewindStoppedPrompt,
     forceExpandedOnMobile,
     projectSelectionRequired,
     phase,
@@ -3242,6 +3244,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       hasSoftwareKeyboard,
       isLiteralPendingAnswer,
       readPromptHistory,
+      ...(rewindStoppedPrompt ? { rewindStoppedPrompt } : {}),
       canRecallPromptHistory,
       pendingPromptHistoryRef,
       promptHistoryPositionRef,
