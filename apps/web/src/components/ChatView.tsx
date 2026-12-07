@@ -196,10 +196,12 @@ import {
   derivePhase,
   deriveActiveWorkStartedAt,
   deriveCanInterruptRunningThread,
+  deriveRevertTurnCountByUserMessageId,
   findLatestTaskList,
   isLatestRunSettled,
   type TimelineEntry,
 } from "../session-logic";
+import { findStoppedEmptyPrompt } from "./chat/stoppedPrompt";
 import { findRevertCheckpoint } from "@t3tools/client-runtime/state/thread-checkpoints";
 import { type LegendListRef } from "@legendapp/list/react";
 import { useWorkspaceRevision } from "../hooks/useWorkspaceRevision";
@@ -3417,6 +3419,24 @@ export default function ChatView(props: ChatViewProps) {
       composerDraftTarget,
       setThreadError,
     });
+  // Jason's fork: Up rewinds a prompt that was stopped before any output, so it isn't sent twice.
+  const rewindStoppedPromptStable = useStableCallback(() => {
+    if (!supportsConversationRollback || phase === "running" || isSendBusy) return false;
+    const stopped = findStoppedEmptyPrompt({
+      entries: timelineEntries,
+      latestRun: activeLatestRun,
+      revertTurnCountByUserMessageId: deriveRevertTurnCountByUserMessageId({
+        timelineEntries,
+        checkpoints: turnDiffSummaries,
+        historyGaps: threadHistoryControls?.gaps,
+        threadStartCheckpointAvailable,
+        availableRevertTurnCounts,
+      }),
+    });
+    if (stopped === null) return false;
+    onConfirmRevertStable(stopped.turnCount, stopped.messageId, false);
+    return true;
+  });
   const onCompactContext = () => {
     if (compactDisabled) return;
     void sendStandaloneCommand("/compact", gt`Failed to compact context.`);
@@ -4324,6 +4344,7 @@ export default function ChatView(props: ChatViewProps) {
                                 activeThread={activeThread}
                                 activeThreadRuns={serverProjection?.runs ?? EMPTY_RUNS}
                                 readPromptHistory={readPromptHistory}
+                                rewindStoppedPrompt={rewindStoppedPromptStable}
                                 forceExpandedOnMobile={
                                   forceExpandedMobileComposer && isDraftHeroState
                                 }

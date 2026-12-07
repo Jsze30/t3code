@@ -45,6 +45,7 @@ export function composerCommandKeyHandler(input: {
   readonly isSoftwareKeyboardOpen: boolean;
   readonly isLiteralPendingAnswer: boolean;
   readonly readPromptHistory: ChatComposerProps["readPromptHistory"];
+  readonly rewindStoppedPrompt?: () => boolean;
   readonly canRecallPromptHistory: (targetKey: string, edge: "start" | "end") => boolean;
   readonly pendingPromptHistoryRef: RefObject<{ targetKey: string } | null>;
   readonly promptHistoryPositionRef: RefObject<{
@@ -163,6 +164,9 @@ export function composerCommandKeyHandler(input: {
         ? recalled.position
         : null;
     if (position === null && currentPrompt.length > 0) return false;
+    if (position === null && direction === "backward" && input.rewindStoppedPrompt?.()) {
+      return true;
+    }
 
     if (direction === "forward") {
       pendingPromptHistoryRef.current = null;
