@@ -74,6 +74,7 @@ Sidebar:
 - Next and previous thread wrap around at the ends.
 - With threads on more than one environment, a header button filters the list to one environment.
   Cmd+E flips that filter to the next environment.
+- Hovering the sidebar's Usage button shows how much of each provider's limits is left and when each resets.
 - Ctrl+` opens the first thread that finished since you last opened it, so pressing it again works through them all.
   With none left, it flips back to the thread you had open before.
 
