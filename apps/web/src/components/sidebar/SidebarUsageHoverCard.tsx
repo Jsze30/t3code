@@ -1,5 +1,4 @@
-import type { ReactElement } from "react";
-import { useState } from "react";
+import { cloneElement, type HTMLAttributes, type ReactElement, useState } from "react";
 import { useAtomValue } from "@effect/atom-react";
 import { refreshUsageLimits } from "@t3tools/client-runtime/state/usage";
 import {
@@ -16,25 +15,29 @@ import { cn } from "~/lib/utils";
 import { environmentPresentations } from "../../state/presentation";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { ThreadHoverCardTrigger } from "../ThreadHoverCard";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { providerClients } from "../settings/providerDriverMeta";
-import { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from "../ui/preview-card";
 import { barColor, usePaceMark } from "../usage/UsageLimits";
 import { readUsagePagePreferences } from "../usage/usagePagePreferences";
 import { PROVIDER_PRESENTATION } from "../usage/usageProviders";
 
-/** Jason's fork: hovering the sidebar's Usage button shows how much of each limit is left. */
-export function SidebarUsageHoverCard({ trigger }: { readonly trigger: ReactElement }) {
-  const [open, setOpen] = useState(false);
+/**
+ * Jason's fork: hovering the sidebar's Usage button shows how much of each limit is left.
+ * It is a thread-style hover card, so it opens with the same delay and look as the thread cards.
+ */
+export function SidebarUsageHoverCard({
+  trigger,
+}: {
+  readonly trigger: ReactElement<HTMLAttributes<HTMLElement>>;
+}) {
   const [now, setNow] = useState(() => Date.now());
   const presentations = useAtomValue(environmentPresentations.presentationsWithProvidersAtom);
   const refreshProviders = useAtomCommand(serverEnvironment.refreshProviders, {
     reportFailure: false,
   });
 
-  const onOpenChange = (next: boolean) => {
-    setOpen(next);
-    if (!next) return;
+  const refresh = () => {
     setNow(Date.now());
     // Automatic refreshes are throttled per environment, so hovering often stays cheap.
     const refreshes = Array.from(presentations, ([environmentId, presentation]) =>
@@ -50,14 +53,11 @@ export function SidebarUsageHoverCard({ trigger }: { readonly trigger: ReactElem
   };
 
   return (
-    <PreviewCard open={open} onOpenChange={onOpenChange}>
-      <PreviewCardTrigger render={trigger} delay={250} closeDelay={120} />
-      {open ? (
-        <PreviewCardPopup side="top" align="start" className="w-72 max-w-[calc(100vw-2rem)]">
-          <UsageSummary presentations={presentations} now={now} />
-        </PreviewCardPopup>
-      ) : null}
-    </PreviewCard>
+    <ThreadHoverCardTrigger
+      render={cloneElement(trigger, { onPointerEnter: refresh, onFocus: refresh })}
+      side="top"
+      card={<UsageSummary presentations={presentations} now={now} />}
+    />
   );
 }
 
@@ -78,13 +78,13 @@ function UsageSummary({
   );
   if (pools.length === 0) {
     return (
-      <p className="p-3 text-xs text-muted-foreground">
+      <p className="px-1 py-2 text-xs text-muted-foreground">
         <T>No provider reports usage limits.</T>
       </p>
     );
   }
   return (
-    <div className="flex flex-col gap-3 p-3">
+    <div className="flex w-72 max-w-full flex-col gap-3 px-1 py-2">
       {pools.map((pool) => (
         <PoolSummary key={pool.driver} pool={pool} now={now} />
       ))}
@@ -100,7 +100,7 @@ function PoolSummary({ pool, now }: { readonly pool: LimitPool; readonly now: nu
         <ProviderInstanceIcon
           driverKind={pool.driver}
           displayName={label}
-          indicatorBackground="var(--popover)"
+          indicatorBackground="transparent"
           className="size-4"
           iconClassName="size-3.5 text-foreground/80"
         />
