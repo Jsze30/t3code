@@ -80,7 +80,7 @@ Sidebar:
 
 Chat:
 
-- Esc stops the running turn, unless a popup is open.
+- Esc stops the running turn even when the composer has text (upstream only does it from an empty composer).
 - `!command` in the composer turns into a chip, runs when the message is sent, and attaches its output for Claude and Codex threads.
 - Cmd+Shift+R restarts the agent session, so the desktop menu's Force Reload has no shortcut.
 - New threads start with the thread panel closed, and the header has no thread details button (its shortcut still works).
@@ -105,12 +105,10 @@ App and server:
 - While signed in to T3 Connect, the sidebar's Settings button is your avatar; its menu starts with Settings, and Settings has no avatar of its own.
 - The avatar menu offers Switch to the other of the last two Google accounts signed in on this Mac.
   It signs out and goes straight to Google sign-in for that account; on the web it opens sign-in with the email filled in.
-- Signing in to T3 Connect adds that account's other computers automatically, without the setup popup.
-  A computer you remove stays removed until you switch accounts.
 - Agents and `!` commands do not inherit `ELECTRON_RUN_AS_NODE` from the desktop app.
 - Tests expect this build's name, data folder and defaults.
 
-Fork tooling: this file, the update skill, `scripts/update-my-t3.command`, `scripts/save-my-t3-settings.command` and `my-t3-settings/` (which also holds the Ctrl+1-9, Ctrl+Tab, Ctrl+` and Cmd+Shift+R keybindings).
+Fork tooling: this file, the update skill, `scripts/update-my-t3.command`, `scripts/save-my-t3-settings.command` and `my-t3-settings/` (which also holds the Esc, Ctrl+1-9, Ctrl+Tab, Ctrl+` and Cmd+Shift+R keybindings).
 
 ## Update
 
