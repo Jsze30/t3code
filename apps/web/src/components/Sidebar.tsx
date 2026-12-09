@@ -3718,6 +3718,15 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   );
 
   const restartAgentSession = useStableCallback(useRestartAgentSession());
+  const cycleEnvironmentFilter = useStableCallback(() => {
+    if (environmentFilterOptions.length < 2) return false;
+    const current = environmentFilterOptions.findIndex(
+      (option) => option.environmentId === environmentFilter,
+    );
+    const next = environmentFilterOptions[(current + 1) % environmentFilterOptions.length];
+    if (next) setEnvironmentFilter(next.environmentId);
+    return true;
+  });
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to window keydown for thread navigation shortcuts using the current thread list
   useEffect(() => {
     const onWindowKeyDown = (event: KeyboardEvent, capture: boolean) => {
@@ -3731,6 +3740,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           capture
             ? threadTraversalDirectionFromCommand(candidate) !== null ||
               candidate === "thread.nextDone" ||
+              candidate === "sidebar.cycleEnvironment" ||
               candidate === "thread.restartSession"
             : threadJumpIndexFromCommand(candidate) !== null,
         readContext: () => threadShortcutContext(routeThreadRef),
@@ -3761,6 +3771,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               lastOpenedAt: threadLastOpenedAt,
             }),
         );
+        return;
+      }
+      if (capture && command === "sidebar.cycleEnvironment") {
+        if (!cycleEnvironmentFilter()) return;
+        event.preventDefault();
+        event.stopPropagation();
         return;
       }
       if (capture && command === "thread.restartSession") {
@@ -3809,6 +3825,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     };
   }, [
     gt,
+    cycleEnvironmentFilter,
     draftIdByRowKey,
     keybindings,
     navigateToDraft,
