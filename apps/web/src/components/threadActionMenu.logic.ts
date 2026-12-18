@@ -577,16 +577,6 @@ export function buildThreadActionMenuItems(
           },
         ]
       : []),
-    { id: "new-worker", label: resolve(msg("New worker thread")), icon: "message-square-plus" },
-    ...(state.isWorker
-      ? [
-          {
-            id: "leave-lead" as const,
-            label: resolve(msg("Remove from lead")),
-            icon: "folder-tree",
-          },
-        ]
-      : []),
     ...(state.supports.pinning
       ? [
           state.isPinned
