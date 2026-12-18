@@ -1281,6 +1281,8 @@ const TERMINAL_WS_RPC_TAGS = [
   WS_METHODS.terminalResize,
   WS_METHODS.terminalClear,
   WS_METHODS.terminalClose,
+  WS_METHODS.terminalRunCommand,
+  WS_METHODS.terminalCancelCommand,
   WS_METHODS.terminalObserve,
   WS_METHODS.subscribeTerminalMetadata,
 ] as const;

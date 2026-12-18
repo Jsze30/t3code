@@ -2565,7 +2565,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
           return;
         }
         yield* steerResult;
-        assert.equal(h.claude.offers()[1]?.priority, "next");
+        assert.equal(h.claude.offers()[1]?.priority, "now");
         assert.deepEqual(h.claude.offers()[1]?.message.content, expectedContent);
 
         // PDF validation & fallback matrix on steer
@@ -3858,7 +3858,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
         assert.lengthOf(h.claude.offers(), 1);
 
         yield* h.steerTurn(turn, "also check $HOME/cache and $unknown-skill");
-        assert.equal(h.claude.offers()[1]?.priority, "next");
+        assert.equal(h.claude.offers()[1]?.priority, "now");
       }).pipe(Effect.provide(layerAdapterTest)),
   );
 
@@ -3871,7 +3871,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
       yield* h.steerTurn(turn, `/review ${path}`);
       const [, steer, command] = h.claude.offers();
       assert.equal(steer?.message.content, path);
-      assert.equal(steer?.priority, "next");
+      assert.equal(steer?.priority, "now");
       assert.isTrue(steer?.client_composed);
       assert.isUndefined(command?.client_composed);
     }).pipe(Effect.provide(layerAdapterTest)),
@@ -5498,7 +5498,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
         const turn = yield* h.startTurn("Audit the settings pages.");
         if (steered) {
           yield* h.steerTurn(turn, "Include the hierarchy mock.");
-          assert.equal(h.claude.offers()[1]?.priority, "next");
+          assert.equal(h.claude.offers()[1]?.priority, "now");
         }
         const partialText = "The audit covers the `integ";
         if (!queryExits) {

@@ -111,6 +111,7 @@ describe("buildSidebarThreadMenuItems", () => {
       "organize",
       "group",
       "move-workspace",
+      "new-worker",
       "continue-elsewhere",
       "archive",
       "delete",

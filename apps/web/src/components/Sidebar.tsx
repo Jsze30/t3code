@@ -269,7 +269,6 @@ import {
 import { Button } from "./ui/button";
 import { Collapsible, CollapsiblePanel } from "./ui/collapsible";
 import { blockConfirmationShortcut, isInsideKeybindingCapture } from "../shortcuts/dispatcher";
-import { Button } from "./ui/button";
 import { SidebarContent, SidebarGroup, SidebarMenuButton, useSidebarMobile } from "./ui/sidebar";
 import { textDirection } from "../textDirection";
 import {
@@ -2931,7 +2930,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     if (nestKey !== null) {
       const worker = threadByKey.get(draggedId);
       const lead = threadByKey.get(nestKey);
-      if (worker === undefined || lead === undefined || !checkThreadOperations([worker])) return;
+      if (
+        worker === undefined ||
+        lead === undefined ||
+        !checkThreadOperations([worker], undefined, messages)
+      )
+        return;
       if (!expandedLeadKeys.includes(nestKey)) toggleLead(nestKey);
       void (async () => {
         if (worker.lineage.launchedByThreadId !== lead.id) await setThreadLead(worker, lead.id);
@@ -2969,7 +2973,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           `[data-thread-item="${escaped}"], [data-lead-workers="${escaped}"]`,
         ),
       ].some(contains);
-      if (!inGroup && contains(threadListRef.current) && checkThreadOperations([worker])) {
+      if (
+        !inGroup &&
+        contains(threadListRef.current) &&
+        checkThreadOperations([worker], undefined, messages)
+      ) {
         void setThreadLead(worker, null);
       }
       return;

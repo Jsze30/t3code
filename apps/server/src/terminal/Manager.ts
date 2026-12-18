@@ -4828,6 +4828,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
         platform,
         yield* HostProcess.HomeDirectory,
         input.threadId,
+        options.browserCommand,
       );
       const key = commandKey(input);
       const cancel = yield* Deferred.make<void>();

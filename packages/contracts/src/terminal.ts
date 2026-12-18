@@ -337,13 +337,13 @@ export const TerminalRunCommandInput = Schema.Struct({
   cwd: TrimmedNonEmptyStringSchema,
   command: Schema.String.check(Schema.isNonEmpty()).check(Schema.isMaxLength(65_536)),
 });
-export type TerminalRunCommandInput = Schema.Codec.Encoded<typeof TerminalRunCommandInput>;
+export type TerminalRunCommandInput = typeof TerminalRunCommandInput.Encoded;
 
 export const TerminalCancelCommandInput = Schema.Struct({
   ...TerminalThreadInput.fields,
   commandId: TerminalIdSchema,
 });
-export type TerminalCancelCommandInput = Schema.Codec.Encoded<typeof TerminalCancelCommandInput>;
+export type TerminalCancelCommandInput = typeof TerminalCancelCommandInput.Encoded;
 
 export const TerminalRunCommandResult = Schema.Struct({
   output: Schema.String,
