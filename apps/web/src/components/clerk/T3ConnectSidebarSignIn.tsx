@@ -129,7 +129,7 @@ function ConfiguredT3ConnectSidebarAvatar({
             {settingsAction}
             <UserButton.Action label="manageAccount" />
             <UserButton.Action
-              label={`Switch to ${switchTarget}`}
+              label={gt`Switch to ${{ account: switchTarget }}`}
               labelIcon={<ArrowLeftRightIcon className="size-4" />}
               onClick={() => switchTo(switchTarget)}
             />

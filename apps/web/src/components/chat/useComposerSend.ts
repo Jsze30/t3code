@@ -519,8 +519,10 @@ export function useComposerSend(input: ComposerSendInput) {
         toastManager.add(
           stackedThreadToast({
             type: "warning",
-            title: "Send ! commands on their own",
-            description: "Remove images, files, and other attachments from this message first.",
+            title: m(msg("Send ! commands on their own")),
+            description: m(
+              msg("Remove images, files, and other attachments from this message first."),
+            ),
           }),
         );
         return;

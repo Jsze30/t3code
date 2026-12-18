@@ -432,7 +432,9 @@ export function buildSidebarThreadMenuItems(
             : []),
         ]
       : []),
-    ...(state.isWorker ? [{ id: "leave-lead" as const, label: "Remove from lead" }] : []),
+    ...(state.isWorker
+      ? [{ id: "leave-lead" as const, label: resolve(msg("Remove from lead")) }]
+      : []),
     ...(state.canMoveWorkspace
       ? [
           {
@@ -495,7 +497,7 @@ export function buildSidebarThreadMenuItems(
       ),
     ],
     [
-      { id: "new-worker", label: "New worker thread" },
+      { id: "new-worker", label: resolve(msg("New worker thread")) },
       ...(state.canPopout
         ? [
             {
@@ -575,9 +577,15 @@ export function buildThreadActionMenuItems(
           },
         ]
       : []),
-    { id: "new-worker", label: "New worker thread", icon: "message-square-plus" },
+    { id: "new-worker", label: resolve(msg("New worker thread")), icon: "message-square-plus" },
     ...(state.isWorker
-      ? [{ id: "leave-lead" as const, label: "Remove from lead", icon: "folder-tree" }]
+      ? [
+          {
+            id: "leave-lead" as const,
+            label: resolve(msg("Remove from lead")),
+            icon: "folder-tree",
+          },
+        ]
       : []),
     ...(state.supports.pinning
       ? [

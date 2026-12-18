@@ -2207,7 +2207,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               {renderLine("top", topTokens.slice(0, leadingTopTokens))}
               {props.isLead ? (
                 <NetworkIcon
-                  aria-label="Has workers"
+                  aria-label={messages(msg("Has workers"))}
                   role="img"
                   className="size-3 shrink-0 text-muted-foreground/65"
                 />

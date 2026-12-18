@@ -1887,7 +1887,10 @@ function FilePreviewPanelContent({
       if (saved) onRunInTerminal(runCommand);
       else
         toastManager.add(
-          stackedThreadToast({ type: "error", title: "Could not save the file before running it" }),
+          stackedThreadToast({
+            type: "error",
+            title: m(msg("Could not save the file before running it")),
+          }),
         );
     });
   };
@@ -1982,7 +1985,10 @@ function FilePreviewPanelContent({
             </div>
           </ScrollArea>
           {runCommand ? (
-            <FileSurfaceAction label="Run file in terminal (Cmd+R)" onPress={handleRunInTerminal}>
+            <FileSurfaceAction
+              label={m(msg("Run file in terminal (Cmd+R)"))}
+              onPress={handleRunInTerminal}
+            >
               <PlayIcon className="size-3.5" />
             </FileSurfaceAction>
           ) : null}

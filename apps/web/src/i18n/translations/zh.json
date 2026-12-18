@@ -17891,23 +17891,6 @@
   "67684646fd3d0740": "在 / 命令菜单中也显示技能。输入 $ 时始终会显示技能。",
   "5330d83faeb09d76": "重置斜杠菜单中的技能为默认值",
   "35e215c75ee4d42c": "追加消息",
-  "1f17a69cfdc736ab": [
-    "在智能体运行时将后续消息排队，或引导当前运行。单行提示词按 ",
-    ["modifier"],
-    " + Enter、多行提示词按 ",
-    ["modifier"],
-    " + Shift + Enter，可对单条消息执行相反操作。"
-  ],
-  "c799dfbe897ec20c": [
-    "在智能体运行时将后续消息排队，或引导当前运行。按 ",
-    ["modifier"],
-    " + Shift + Enter 可对单条消息执行相反操作。"
-  ],
-  "8c117d69555d4a8d": [
-    "在智能体运行时将后续消息排队，或引导当前运行。按 ",
-    ["modifier"],
-    " + Enter 可对单条消息执行相反操作。"
-  ],
   "37efd4f10442a105": "重置后续消息行为为默认值",
   "a30cf22729b62ba6": "加入队列",
   "e8b66ff2206124b3": "引导当前执行",
@@ -20199,7 +20182,6 @@
   "dd46b84dfd8849bd": "恢复会话",
   "5c3e33c17a1c7cf2": "唤醒",
   "f8fec76a8dea38d4": "未发送的草稿",
-  "b0b811c800c8af57": "取消置顶会话",
   "4851fe12e61ec84b": "忽略已唤醒通知",
   "4fca00950ff1db87": "正在重新生成标题",
   "467c8192b9726ba6": "恢复会话",
@@ -22098,5 +22080,52 @@
   "0a29678f5952bd2d": "右侧 侧边 面板 差异 更改 浏览器 调整大小 尺寸 每个 所有 会话 panel width",
   "b782e83d7a9d58a7": "在所有会话中使用统一的右侧面板宽度。关闭后，每个会话会保留各自的宽度。",
   "73002d07c97d5cdf": "重置共享面板宽度为默认值",
-  "7617d40445b3d64c": "在所有会话中使用相同的右侧面板宽度"
+  "7617d40445b3d64c": "在所有会话中使用相同的右侧面板宽度",
+  "0574e16dac318568": "Remove from lead",
+  "96cb1de72813b3bb": "Interrupt and send",
+  "3d18f40df6e9d3b2": [
+    "Click to interrupt and send, ",
+    ["modifier"],
+    "-click or ",
+    ["shortcut"],
+    " to queue"
+  ],
+  "1ff0d528ff8ccd3c": ["Click to interrupt and send, ", ["modifier"], "-click to queue"],
+  "b0bae9c147521838": ["Running ", ["label"]],
+  "a9ebc4cd3290a0c8": "Stop",
+  "5a0ba3b2a3dd37f2": [["label"], " did not finish"],
+  "7d75415196e5d1b8": "Your message was not sent. It is back in the composer.",
+  "a808669a9080fd22": ["Could not send the output of ", ["label"]],
+  "dece4ca7aea06aa7": "The commands finished, but the message did not reach the agent.",
+  "320461143a51cd6e": "Send ! commands on their own",
+  "9d7e6b75576a41aa": "Remove images, files, and other attachments from this message first.",
+  "4e83b0ecc0a65835": ["Switch to ", ["account"]],
+  "f8af4ff1ed3816ce": "Could not save the file before running it",
+  "95b6e7270060b40e": "Run file in terminal (Cmd+R)",
+  "14638358f4810044": "Sidebar: Next Environment",
+  "6649529878aeaa1e": [
+    "Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ",
+    ["modifier"],
+    " + Enter for single-line prompts or ",
+    ["modifier"],
+    " + Shift + Enter for multiline prompts to do the opposite for one message."
+  ],
+  "98453db33fa51324": [
+    "Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ",
+    ["modifier"],
+    " + Shift + Enter to do the opposite for one message."
+  ],
+  "068f4d459490b7e3": [
+    "Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ",
+    ["modifier"],
+    " + Enter to do the opposite for one message."
+  ],
+  "6de69f985a5eb5dd": "Interrupt",
+  "4fcc7241ab90d2cd": "Interrupt",
+  "4455cf7c1b7bcbd5": ["Filter threads by environment: ", ["label"]],
+  "c4664e872a13bbbb": "Filter threads by environment",
+  "3dfc5bc81bf99877": "Has workers",
+  "ed3d33ec5b19a162": ["+", ["percent"], "% in ", ["duration"]],
+  "2a426c231f90b519": "No provider reports usage limits.",
+  "6958df0451603184": "New worker thread"
 }

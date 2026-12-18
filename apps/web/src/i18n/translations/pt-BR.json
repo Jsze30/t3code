@@ -19239,23 +19239,6 @@
   "67684646fd3d0740": "Inclui também as skills no menu de comandos /. As skills sempre aparecem quando você digita $.",
   "5330d83faeb09d76": "Redefinir as skills no menu de barra para o padrão",
   "35e215c75ee4d42c": "Mensagens de acompanhamento",
-  "1f17a69cfdc736ab": [
-    "Enfileire mensagens de acompanhamento enquanto o agente trabalha ou direcione a execução atual. Pressione ",
-    ["modifier"],
-    " + Enter em prompts de uma linha ou ",
-    ["modifier"],
-    " + Shift + Enter em prompts de várias linhas para fazer o contrário em uma mensagem."
-  ],
-  "c799dfbe897ec20c": [
-    "Enfileire mensagens de acompanhamento enquanto o agente trabalha ou direcione a execução atual. Pressione ",
-    ["modifier"],
-    " + Shift + Enter para fazer o contrário em uma mensagem."
-  ],
-  "8c117d69555d4a8d": [
-    "Enfileire mensagens de acompanhamento enquanto o agente trabalha ou direcione a execução atual. Pressione ",
-    ["modifier"],
-    " + Enter para fazer o contrário em uma mensagem."
-  ],
   "37efd4f10442a105": "Redefinir o comportamento das mensagens de acompanhamento para o padrão",
   "a30cf22729b62ba6": "Enfileirar",
   "e8b66ff2206124b3": "Direcionar",
@@ -21654,7 +21637,6 @@
   "dd46b84dfd8849bd": "Reabrir",
   "5c3e33c17a1c7cf2": "Despertar",
   "f8fec76a8dea38d4": "Rascunho não enviado",
-  "b0b811c800c8af57": "Desafixar thread",
   "4851fe12e61ec84b": "Dispensar notificação de despertar",
   "4fca00950ff1db87": "Regenerando título",
   "467c8192b9726ba6": "Reabrir thread",
@@ -23743,5 +23725,52 @@
   "0a29678f5952bd2d": "direito lateral painel diff alterações navegador redimensionar tamanho cada todas threads",
   "b782e83d7a9d58a7": "Usa uma única largura do painel direito em todas as threads. Quando desativado, cada thread mantém sua própria largura.",
   "73002d07c97d5cdf": "Redefinir a largura de painel compartilhada para o padrão",
-  "7617d40445b3d64c": "Usar a mesma largura do painel direito em todas as threads"
+  "7617d40445b3d64c": "Usar a mesma largura do painel direito em todas as threads",
+  "0574e16dac318568": "Remove from lead",
+  "96cb1de72813b3bb": "Interrupt and send",
+  "3d18f40df6e9d3b2": [
+    "Click to interrupt and send, ",
+    ["modifier"],
+    "-click or ",
+    ["shortcut"],
+    " to queue"
+  ],
+  "1ff0d528ff8ccd3c": ["Click to interrupt and send, ", ["modifier"], "-click to queue"],
+  "b0bae9c147521838": ["Running ", ["label"]],
+  "a9ebc4cd3290a0c8": "Stop",
+  "5a0ba3b2a3dd37f2": [["label"], " did not finish"],
+  "7d75415196e5d1b8": "Your message was not sent. It is back in the composer.",
+  "a808669a9080fd22": ["Could not send the output of ", ["label"]],
+  "dece4ca7aea06aa7": "The commands finished, but the message did not reach the agent.",
+  "320461143a51cd6e": "Send ! commands on their own",
+  "9d7e6b75576a41aa": "Remove images, files, and other attachments from this message first.",
+  "4e83b0ecc0a65835": ["Switch to ", ["account"]],
+  "f8af4ff1ed3816ce": "Could not save the file before running it",
+  "95b6e7270060b40e": "Run file in terminal (Cmd+R)",
+  "14638358f4810044": "Sidebar: Next Environment",
+  "6649529878aeaa1e": [
+    "Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ",
+    ["modifier"],
+    " + Enter for single-line prompts or ",
+    ["modifier"],
+    " + Shift + Enter for multiline prompts to do the opposite for one message."
+  ],
+  "98453db33fa51324": [
+    "Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ",
+    ["modifier"],
+    " + Shift + Enter to do the opposite for one message."
+  ],
+  "068f4d459490b7e3": [
+    "Queue follow-ups while the agent runs, steer the current run, or interrupt it to send right away. Press ",
+    ["modifier"],
+    " + Enter to do the opposite for one message."
+  ],
+  "6de69f985a5eb5dd": "Interrupt",
+  "4fcc7241ab90d2cd": "Interrupt",
+  "4455cf7c1b7bcbd5": ["Filter threads by environment: ", ["label"]],
+  "c4664e872a13bbbb": "Filter threads by environment",
+  "3dfc5bc81bf99877": "Has workers",
+  "ed3d33ec5b19a162": ["+", ["percent"], "% in ", ["duration"]],
+  "2a426c231f90b519": "No provider reports usage limits.",
+  "6958df0451603184": "New worker thread"
 }

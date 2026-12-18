@@ -1,4 +1,5 @@
 import type { EnvironmentMachineKind } from "@t3tools/contracts";
+import { T, useGT } from "gt-react";
 import { ServerIcon } from "lucide-react";
 
 import { useLocalStorage } from "~/hooks/useLocalStorage";
@@ -31,6 +32,7 @@ export function SidebarEnvironmentFilter({
   readonly value: string | null;
   readonly onChange: (environmentId: string | null) => void;
 }) {
+  const gt = useGT();
   const selected = environments.find((environment) => environment.environmentId === value);
   return (
     <Menu>
@@ -39,8 +41,8 @@ export function SidebarEnvironmentFilter({
           <SidebarHeaderIconButton
             label={
               selected
-                ? `Filter threads by environment: ${selected.label}`
-                : "Filter threads by environment"
+                ? gt`Filter threads by environment: ${{ label: selected.label }}`
+                : gt`Filter threads by environment`
             }
           />
         }
@@ -57,7 +59,7 @@ export function SidebarEnvironmentFilter({
           onValueChange={(next) => onChange(next === ALL ? null : (next as string))}
         >
           <MenuRadioItem value={ALL} closeOnClick>
-            All environments
+            <T>All environments</T>
           </MenuRadioItem>
           {environments.map((environment) => (
             <MenuRadioItem

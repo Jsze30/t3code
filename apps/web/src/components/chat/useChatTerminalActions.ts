@@ -172,9 +172,9 @@ export function useChatTerminalActions(input: ChatTerminalActionsInput) {
     const toastId = toastManager.add(
       stackedThreadToast({
         type: "loading",
-        title: `Running ${label}`,
+        title: m(msg`Running ${{ label }}`),
         actionProps: {
-          children: "Stop",
+          children: m(msg({ context: "verb, stop the running command" })`Stop`),
           onClick: () => {
             for (const run of runs) void run?.cancel();
           },
@@ -199,8 +199,8 @@ export function useChatTerminalActions(input: ChatTerminalActionsInput) {
         toastManager.add(
           stackedThreadToast({
             type: "info",
-            title: `${label} did not finish`,
-            description: "Your message was not sent. It is back in the composer.",
+            title: m(msg`${{ label }} did not finish`),
+            description: m(msg("Your message was not sent. It is back in the composer.")),
           }),
         );
         return;
@@ -237,8 +237,8 @@ export function useChatTerminalActions(input: ChatTerminalActionsInput) {
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: `Could not send the output of ${label}`,
-            description: "The commands finished, but the message did not reach the agent.",
+            title: m(msg`Could not send the output of ${{ label }}`),
+            description: m(msg("The commands finished, but the message did not reach the agent.")),
           }),
         );
       }
